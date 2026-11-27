@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="en"></html>
 <head>
   npm i fhirclient
@@ -16,15 +16,12 @@
   <script src="meiguobaba_API.js"></script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
-  <link href="https://getbootstrap.com/docs/4.0/examples/blog/blog.css" rel="stylesheet">-->
 </head>
 
 
 <body>
 
 
-  <!-- HEADER FOR EVERY PAGE -->
   <div class="container">
     <header>
       <div class="jumbotron-fluid text-center p-1 p-md-1 text-white bg-dark">
@@ -56,7 +53,6 @@
     </header>
   </div>
   <br>
-  <!-- /HEADER -->
   <main role="main" class="container">
     <div class="row mb-2">
         <div class="col-md-6">
@@ -90,3 +86,20 @@
     <tr><td colspan="1"><input type="button" value="Default stuff" onclick="Defaultstuff()"></td></tr>
 </body>
 </html>
+-->
+
+<!doctype html>
+<meta charset="utf-8">
+<title>Launch Epic FHIR</title>
+<p id="status">Connecting to Epic…</p>
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.0/bundle/fhir-client.min.js"></script>
+<script>
+  FHIR.oauth2.authorize({
+    clientId: "YOUR_EPIC_NON_PRODUCTION_CLIENT_ID",
+    scope: "launch",
+    redirectUri: "https://www.meiguobaba.com/FHIR/FHIR.html",
+    pkceMode: "required"
+  }).catch(() => {
+    document.getElementById("status").textContent = "Authorization could not start. Open this page from the Epic simulator.";
+  });
+</script>
