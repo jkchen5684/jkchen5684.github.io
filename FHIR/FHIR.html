@@ -168,6 +168,7 @@
       const params = new URLSearchParams(window.location.search);
       const status = document.getElementById("fhirStatus");
       const patientInput = document.getElementById("patID");
+      const ticketID = document.getElementById("ticketID");
 
       try {
         if (params.has("error")) {
@@ -179,6 +180,7 @@
           status.textContent = "Completing Epic authorization…";
           const client = await FHIR.oauth2.ready();
           const patientId = client.patient.id;
+          ticketID.value = client.patient.name;
           patientInput.value = patientId || "";
           status.textContent = patientId ? "Patient FHIR ID received." : "Epic authorized the app, but supplied no patient ID.";
           return;
