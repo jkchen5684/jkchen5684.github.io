@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="en"></html>
 <head>
   npm i fhirclient
@@ -86,7 +86,127 @@
     <tr><td colspan="1"><input type="button" value="Default stuff" onclick="Defaultstuff()"></td></tr>
 </body>
 </html>
+-->
 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mei Guo Baba</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="meiguobaba.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="jumbotron-fluid text-center p-1 text-white bg-dark">
+        <h1>Mei Guo Ba Ba</h1>
+      </div>
+
+      <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <a class="navbar-brand" href="https://jkchen5684.github.io/">Home</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar" aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="https://jkchen5684.github.io/tax_calculator/tax.html">Tax-Calculator</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-white" href="#" id="navbardrop" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Other stuff</a>
+              <div class="dropdown-menu" aria-labelledby="navbardrop">
+                <a class="dropdown-item" href="https://jkchen5684.github.io/tax_calculator/tax.html">Simple Tax Calculator</a>
+                <a class="dropdown-item active" href="https://www.meiguobaba.com/FHIR/FHIR.html" aria-current="page">Epic FHIR Simulator</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main class="container mt-4">
+    <p id="fhirStatus" role="status">Checking for an Epic launch…</p>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-body">
+            <strong class="d-block mb-2 text-primary">Patient</strong>
+            <label class="h3" for="patID">Patient ID Number</label>
+            <input id="patID" class="form-control mb-3" type="text" readonly>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="Defaultstuff()">Default stuff</button>
+            <a class="d-block mt-2" href="https://vendorservices.epic.com/HyperspaceSimulator">Epic Simulator</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-body">
+            <strong class="d-block mb-2 text-success">Patient</strong>
+            <label class="h3" for="ticketID">Ticket Number</label>
+            <input id="ticketID" class="form-control mb-3" type="text">
+            <a href="https://vendorservices.epic.com/HyperspaceSimulator">Epic Simulator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+  <script src="meiguobaba_API.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.0/bundle/fhir-client.min.js"></script>
+
+  <script>
+    async function runSmartLaunch() {
+      const params = new URLSearchParams(window.location.search);
+      const status = document.getElementById("fhirStatus");
+      const patientInput = document.getElementById("patID");
+
+      try {
+        if (params.has("error")) {
+          status.textContent = params.get("error_description") || params.get("error");
+          return;
+        }
+
+        if (params.has("code")) {
+          status.textContent = "Completing Epic authorization…";
+          const client = await FHIR.oauth2.ready();
+          const patientId = client.patient.id;
+          patientInput.value = patientId || "";
+          status.textContent = patientId ? "Patient FHIR ID received." : "Epic authorized the app, but supplied no patient ID.";
+          return;
+        }
+
+        if (params.get("iss") && params.get("launch")) {
+          status.textContent = "Starting Epic authorization…";
+          const launchOptions = {
+            clientId: "35c39780-d9b1-4b18-a511-8b7d42739140",
+            scope: "launch",
+            redirectUri: "https://www.meiguobaba.com/FHIR/FHIR.html",
+            pkceMode: "required"
+          };
+
+          await FHIR.oauth2.authorize(launchOptions);
+          return;
+        }
+
+        status.textContent = "Open this page from the Epic simulator.";
+      } catch (error) {
+        status.textContent = `SMART launch failed: ${error.message}`;
+      }
+    }
+
+    runSmartLaunch();
+  </script>
+</body>
+</html>
 
 <!--
 <!doctype html>
