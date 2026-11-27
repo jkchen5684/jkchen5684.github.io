@@ -1,4 +1,4 @@
-<!--<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"></html>
 <head>
   npm i fhirclient
@@ -86,20 +86,22 @@
     <tr><td colspan="1"><input type="button" value="Default stuff" onclick="Defaultstuff()"></td></tr>
 </body>
 </html>
--->
 
+
+<!--
 <!doctype html>
 <meta charset="utf-8">
-<title>Launch Epic FHIR</title>
-<p id="status">Connecting to Epic…</p>
+<title>Epic FHIR Patient Context</title>
+<p id="status">Completing Epic authorization…</p>
 <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.0/bundle/fhir-client.min.js"></script>
 <script>
-  FHIR.oauth2.authorize({
-    clientId: "35c39780-d9b1-4b18-a511-8b7d42739140",
-    scope: "launch",
-    redirectUri: "https://www.meiguobaba.com/FHIR/FHIR.html",
-    pkceMode: "required"
+  const status = document.getElementById("status");
+
+  FHIR.oauth2.ready().then(client => {
+    const patientId = client.patient.id;
+    status.textContent = patientId ? `Patient FHIR ID: ${patientId}` : "Epic authorized the app, but the launch had no patient context.";
   }).catch(() => {
-    document.getElementById("status").textContent = "Authorization could not start. Open this page from the Epic simulator.";
+    status.textContent = "Could not complete authorization. Start a fresh launch from the Epic simulator.";
   });
 </script>
+-->
