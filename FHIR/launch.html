@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Launch Epic FHIR</title>
+<p id="status">Connecting to Epic…</p>
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.0/bundle/fhir-client.min.js"></script>
+<script>
+  FHIR.oauth2.authorize({
+    clientId: "35c39780-d9b1-4b18-a511-8b7d42739140",
+    scope: "launch",
+    redirectUri: "https://www.meiguobaba.com/FHIR/FHIR.html",
+    pkceMode: "required"
+  }).catch(() => {
+    document.getElementById("status").textContent = "Authorization could not start. Open this page from the Epic simulator.";
+  });
+</script>
