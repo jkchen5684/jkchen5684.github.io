@@ -182,10 +182,7 @@
           const patientId = client.patient.id;
           patientInput.value = patientId || "";
           if (patientId) {
-            const patient = await client.patient.read();
-            const name = patient.name?.find(entry => entry.use === "official") ?? patient.name?.[0];
-            const patientName = name?.text || [...(name?.given ?? []), name?.family].filter(Boolean).join(" ");
-            document.getElementById("ticketID").value = patientName || "Name unavailable";
+            document.getElementById("ticketID").value = JSON.stringify((await client.patient.read()).name) ?? "";
           }
           status.textContent = patientId ? "Patient FHIR ID received." : "Epic authorized the app, but supplied no patient ID.";
           return;
